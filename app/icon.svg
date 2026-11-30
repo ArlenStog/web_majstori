@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14306B"/>
+      <stop offset="1" stop-color="#0A1630"/>
+    </linearGradient>
+    <linearGradient id="or" gradientUnits="userSpaceOnUse" x1="0" y1="-130" x2="0" y2="125">
+      <stop offset="0" stop-color="#FFA24D"/>
+      <stop offset="1" stop-color="#FF6A00"/>
+    </linearGradient>
+    <mask id="wm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400">
+      <rect x="-200" y="-200" width="400" height="400" fill="#fff"/>
+      <rect x="-15" y="-150" width="30" height="62" rx="5" fill="#000"/>
+      <circle cx="0" cy="98" r="10" fill="#000"/>
+    </mask>
+  </defs>
+  <rect class="pozadina" width="400" height="400" rx="92" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="122,132 56,200 122,268"/>
+    <polyline points="278,132 344,200 278,268"/>
+  </g>
+  <g transform="translate(200 202) rotate(22) scale(0.8)">
+    <g mask="url(#wm)" fill="url(#or)">
+      <circle cx="0" cy="-92" r="44"/>
+      <rect x="-19" y="-100" width="38" height="200" rx="19"/>
+      <circle cx="0" cy="98" r="27"/>
+    </g>
+  </g>
+</svg>
