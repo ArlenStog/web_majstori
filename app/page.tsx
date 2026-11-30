@@ -97,7 +97,7 @@ export default function Home() {
               <Image src="/logo-znak.svg" alt="" width={40} height={40} />
               <div>
                 <b>Majstorski urađeno</b>
-                <span>{projekti.length} završenih projekata</span>
+                <span>Sajtovi po meri tvog posla</span>
               </div>
             </div>
           </div>
@@ -159,9 +159,9 @@ export default function Home() {
       <section className="section section--tight">
         <div className="container stats">
           <div className="stat">
-            <strong>{projekti.length}</strong>
-            <h3>Završenih projekata</h3>
-            <p>Sajtovi, webshop i web aplikacije za različite delatnosti.</p>
+            <strong>24h</strong>
+            <h3>Odgovor na svaki upit</h3>
+            <p>Javljamo se brzo, sa idejom, rokom i besplatnom ponudom.</p>
           </div>
           <div className="stat">
             <strong>7–14</strong>
