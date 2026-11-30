@@ -1421,20 +1421,46 @@ p {
   .hero {
     padding-top: 120px;
   }
+  /* na telefonu: jedan uredan prozor + telefon, ništa ne izlazi van ekrana */
   .hero__visual {
-    height: 300px;
+    height: auto;
+    margin-top: 8px;
+    padding: 0 0 46px;
+  }
+  .hero__glow {
+    inset: 0;
+  }
+  .hero__b2,
+  .hero__badge {
+    display: none;
+  }
+  .hero__b1 {
+    position: relative;
+    width: 86%;
+    top: 0;
+    left: 0;
+    transform: none;
+    border-radius: 12px;
+  }
+  .hero__b1 .browser__bar {
+    height: 20px;
+    padding-left: 10px;
+  }
+  .hero__b1 .browser__bar i {
+    width: 7px;
+    height: 7px;
   }
   .hero__phone {
-    width: 110px;
-    border-radius: 20px;
-    padding: 4px;
+    width: 32%;
+    max-width: 130px;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    border-radius: 22px;
+    padding: 5px;
   }
   .hero__phone .phone__screen {
-    border-radius: 16px;
-  }
-  .hero__badge {
-    bottom: -6px;
-    padding: 8px 14px 8px 8px;
+    border-radius: 17px;
   }
   .brands {
     margin-top: 60px;
@@ -1481,18 +1507,26 @@ p {
     padding: 130px 0 50px;
   }
   .showcase {
-    padding: 22px 16px 0;
+    padding: 22px 16px 26px;
     border-radius: 22px;
   }
   .showcase__browser {
-    width: 100%;
+    width: 84%;
+    border-radius: 12px;
   }
   .showcase__phone {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 60%;
-    margin: 24px auto -80px;
+    right: 14px;
+    bottom: 18px;
+    width: 32%;
+    max-width: 130px;
+    border-radius: 22px;
+    padding: 5px;
+  }
+  .showcase__phone .phone__screen {
+    border-radius: 17px;
+  }
+  .showcase {
+    padding-bottom: 70px;
   }
   .form {
     padding: 24px;
