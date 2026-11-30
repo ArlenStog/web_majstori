@@ -54,4 +54,8 @@ npx vercel --prod   # objava na glavnu adresu
 
 ## Kontakt forma
 
-Forma trenutno otvara email program posetioca sa već popunjenom porukom, pa radi bez servera. Ako želiš da poruke stižu direktno u inbox, najlakše je da napraviš besplatan nalog na [Formspree](https://formspree.io) i u `components/ContactForm.tsx` umesto `mailto` uradiš `fetch` na Formspree adresu.
+Forma šalje upit direktno na email iz `lib/site.ts` preko besplatnog servisa [FormSubmit](https://formsubmit.co), bez naloga i bez servera.
+
+**Aktivacija (samo jednom):** posle prvog poslatog upita na taj email stiže poruka od FormSubmit-a sa dugmetom **Activate Form**. Klikni ga, i od tada svi upiti stižu u inbox. Ako proveravaš sa lokalnog računara, aktiviraj formu i za objavljeni sajt (FormSubmit pamti adresu sa koje forma šalje).
+
+Ako ne želiš da se email vidi u kodu sajta, posle aktivacije FormSubmit u istom mejlu daje nasumičan kod. Njega upiši umesto emaila u `ENDPOINT` u `components/ContactForm.tsx`.
