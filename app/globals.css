@@ -1272,6 +1272,18 @@ p {
   color: var(--muted);
   text-align: center;
 }
+.form input.is-invalid {
+  border-color: #d93636;
+  background: #fff7f7;
+}
+.form input.is-valid {
+  border-color: #2f9e55;
+}
+.form__err {
+  color: #c62828;
+  font-size: 13.5px;
+  font-weight: 600;
+}
 .form__honey {
   position: absolute;
   left: -9999px;
