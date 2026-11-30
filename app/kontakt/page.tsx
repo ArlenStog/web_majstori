@@ -25,6 +25,15 @@ export default async function KontaktPage({ searchParams }: Props) {
           </p>
 
           <div className="contact__cards">
+            {site.telefoni.map((t) => (
+              <a key={t.tel} href={`tel:${t.tel}`} className="ccard">
+                <span className="ccard__icon">{Icon.phone}</span>
+                <span>
+                  <b>{t.ime}</b>
+                  <small>{t.broj}: pozovi ili piši na Viber/WhatsApp</small>
+                </span>
+              </a>
+            ))}
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="ccard">
               <span className="ccard__icon">{Icon.instagram}</span>
               <span>
@@ -39,24 +48,6 @@ export default async function KontaktPage({ searchParams }: Props) {
                 <small>{site.email}</small>
               </span>
             </a>
-            {site.phone && (
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="ccard">
-                <span className="ccard__icon">{Icon.phone}</span>
-                <span>
-                  <b>Telefon</b>
-                  <small>{site.phone}</small>
-                </span>
-              </a>
-            )}
-            {site.whatsapp && (
-              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="ccard">
-                <span className="ccard__icon">{Icon.phone}</span>
-                <span>
-                  <b>WhatsApp / Viber</b>
-                  <small>Piši nam bilo kada</small>
-                </span>
-              </a>
-            )}
           </div>
         </div>
 

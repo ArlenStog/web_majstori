@@ -19,6 +19,24 @@ export type Projekat = {
 
 export const projekti: Projekat[] = [
   {
+    slug: "ra-global",
+    naziv: "RA Global",
+    tip: "Sajt",
+    grana: "Pogrebne usluge",
+    kratko: "Sajt za pogrebno preduzeće sa pet delatnosti.",
+    opis:
+      "Dostojanstven, smiren sajt za firmu koja pruža pogrebne usluge, kamenorezačke usluge, uvoz i veleprodaju spomenika, ketering i cvećaru. Svaka delatnost ima svoju stranicu, a porodica u teškom trenutku brzo pronalazi informacije i kontakt.",
+    uradjeno: [
+      "Posebna stranica za svaku od pet delatnosti",
+      "Diskretan, elegantan dizajn primeren delatnosti",
+      "Brz kontakt sa svake stranice",
+      "Potpuno prilagođeno telefonima",
+    ],
+    tehnologije: ["Next.js", "React"],
+    link: "https://raglobal.rs",
+    boja: "#B08D57",
+  },
+  {
     slug: "salon-namestaja",
     naziv: "Salon nameštaja",
     tip: "Sajt",

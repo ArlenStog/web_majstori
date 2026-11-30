@@ -105,6 +105,17 @@ export function CtaSection() {
             {Icon.instagram} Piši nam na Instagramu
           </a>
         </div>
+        <p className="cta__phones">
+          ili pozovi:{" "}
+          {site.telefoni.map((t, i) => (
+            <span key={t.tel}>
+              {i > 0 && " · "}
+              <a href={`tel:${t.tel}`}>
+                {t.ime} {t.broj}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
     </section>
   );

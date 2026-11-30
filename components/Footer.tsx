@@ -37,11 +37,11 @@ export default function Footer() {
           <a href={`mailto:${site.email}`} className="footer__icon">
             {Icon.mail} {site.email}
           </a>
-          {site.phone && (
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="footer__icon">
-              {Icon.phone} {site.phone}
+          {site.telefoni.map((t) => (
+            <a key={t.tel} href={`tel:${t.tel}`} className="footer__icon">
+              {Icon.phone} {t.broj} ({t.ime})
             </a>
-          )}
+          ))}
         </div>
       </div>
       <div className="container footer__bottom">

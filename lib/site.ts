@@ -10,11 +10,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://webmajstori.rs",
   instagram: "https://www.instagram.com/web_majstori/",
   instagramHandle: "@web_majstori",
-  // TODO: upiši pravi email i telefon
-  email: "kontakt@webmajstori.rs",
-  phone: "", // npr. "+381 60 123 4567" (prazno = ne prikazuje se)
-  whatsapp: "", // npr. "381601234567" bez + i razmaka (prazno = ne prikazuje se)
-  location: "Srbija · radimo i online",
+  email: "majstoriweb@gmail.com",
+  // Telefoni: "broj" se prikazuje, "tel" se koristi za poziv (+381 bez nule)
+  telefoni: [
+    { ime: "Aleksandar", broj: "065 556 5546", tel: "+381655565546" },
+    { ime: "Vojin", broj: "062 890 4556", tel: "+381628904556" },
+  ],
+  location: "Srbija",
 };
 
 export const usluge = [

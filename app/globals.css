@@ -921,6 +921,21 @@ p {
   margin: 22px auto 0;
 }
 
+.cta__phones {
+  margin-top: 26px;
+  color: #8e9bbb;
+  font-size: 16px;
+}
+.cta__phones a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cta__phones a:hover {
+  color: var(--orange);
+}
+
 /* Footer */
 .footer {
   background: #071024;
