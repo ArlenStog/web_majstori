@@ -5,8 +5,6 @@ The official website of **Web Majstori**, a web development studio from Serbia t
 🔗 **Live website:** [webmajstori.vercel.app](https://webmajstori.vercel.app)
 📸 **Instagram:** [@web_majstori](https://www.instagram.com/web_majstori/)
 
-![Web Majstori website](./docs/screenshot.png)
-
 ---
 
 ## About
