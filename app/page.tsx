@@ -3,6 +3,7 @@ import Image from "next/image";
 import { projekti, getProjekat, img } from "@/lib/projekti";
 import { usluge, faq, site } from "@/lib/site";
 import { BrowserFrame, PhoneFrame, Icon, CtaSection } from "@/components/ui";
+import { Analytics } from "@vercel/analytics/next";
 
 const prednosti = [
   {
@@ -28,10 +29,26 @@ const prednosti = [
 ];
 
 const koraci = [
-  { n: "01", t: "Razgovor", d: "Ispričaš nam čime se baviš i šta želiš. Dobijaš besplatnu ponudu sa rokom i cenom." },
-  { n: "02", t: "Dizajn", d: "Pravimo izgled sajta po meri tvog brenda. Menjamo ga dok ti se ne dopadne u potpunosti." },
-  { n: "03", t: "Izrada", d: "Programiramo sajt, ubacujemo sadržaj i testiramo ga na telefonu, tabletu i računaru." },
-  { n: "04", t: "Objava i podrška", d: "Povezujemo domen, puštamo sajt online i ostajemo tu za sve izmene i pitanja." },
+  {
+    n: "01",
+    t: "Razgovor",
+    d: "Ispričaš nam čime se baviš i šta želiš. Dobijaš besplatnu ponudu sa rokom i cenom.",
+  },
+  {
+    n: "02",
+    t: "Dizajn",
+    d: "Pravimo izgled sajta po meri tvog brenda. Menjamo ga dok ti se ne dopadne u potpunosti.",
+  },
+  {
+    n: "03",
+    t: "Izrada",
+    d: "Programiramo sajt, ubacujemo sadržaj i testiramo ga na telefonu, tabletu i računaru.",
+  },
+  {
+    n: "04",
+    t: "Objava i podrška",
+    d: "Povezujemo domen, puštamo sajt online i ostajemo tu za sve izmene i pitanja.",
+  },
 ];
 
 const funkcije = [
@@ -52,7 +69,14 @@ const funkcije = [
   "Google Analytics",
   "Višejezičnost",
 ];
-const tackice = ["#FF7A1A", "#3B82F6", "#22C55E", "#A855F7", "#EAB308", "#EF4444"];
+const tackice = [
+  "#FF7A1A",
+  "#3B82F6",
+  "#22C55E",
+  "#A855F7",
+  "#EAB308",
+  "#EF4444",
+];
 
 export default function Home() {
   const hero1 = img("salon-namestaja", "desktop");
@@ -67,11 +91,13 @@ export default function Home() {
           <div className="hero__copy">
             <p className="eyebrow">Izrada sajtova · webshopova · aplikacija</p>
             <h1>
-              Pravimo sajtove koje klijenti <span className="accent">pronađu</span> i zapamte
+              Pravimo sajtove koje klijenti{" "}
+              <span className="accent">pronađu</span> i zapamte
             </h1>
             <p className="lead">
-              Moderan dizajn, brzo učitavanje i savršen prikaz na telefonu. Ti nam ispričaš kako tvoj posao radi, a
-              mi to pretvorimo u sajt koji donosi upite, pozive i porudžbine.
+              Moderan dizajn, brzo učitavanje i savršen prikaz na telefonu. Ti
+              nam ispričaš kako tvoj posao radi, a mi to pretvorimo u sajt koji
+              donosi upite, pozive i porudžbine.
             </p>
             <div className="btns">
               <Link href="/kontakt" className="btn btn--orange">
@@ -90,8 +116,19 @@ export default function Home() {
 
           <div className="hero__visual" aria-hidden>
             <div className="hero__glow" />
-            <BrowserFrame src={hero2} alt="" className="hero__b2" sizes="40vw" />
-            <BrowserFrame src={hero1} alt="" className="hero__b1" priority sizes="45vw" />
+            <BrowserFrame
+              src={hero2}
+              alt=""
+              className="hero__b2"
+              sizes="40vw"
+            />
+            <BrowserFrame
+              src={hero1}
+              alt=""
+              className="hero__b1"
+              priority
+              sizes="45vw"
+            />
             <PhoneFrame src={heroPhone} alt="" className="hero__phone" />
             <div className="hero__badge">
               <Image src="/logo-znak.svg" alt="" width={40} height={40} />
@@ -121,7 +158,10 @@ export default function Home() {
           <div className="section__head">
             <p className="eyebrow">Usluge</p>
             <h2>Šta možemo da napravimo za tebe</h2>
-            <p className="section__sub">Od jednostavnog sajta za predstavljanje do kompletne prodavnice ili aplikacije.</p>
+            <p className="section__sub">
+              Od jednostavnog sajta za predstavljanje do kompletne prodavnice
+              ili aplikacije.
+            </p>
           </div>
           <div className="services">
             {usluge.map((u) => {
@@ -130,8 +170,17 @@ export default function Home() {
               return (
                 <article key={u.id} className="service">
                   <div className="service__media">
-                    <BrowserFrame src={img(p.slug, "desktop")} alt={`${p.naziv}, primer: ${u.naslov}`} className="service__browser" sizes="(max-width: 900px) 90vw, 30vw" />
-                    <PhoneFrame src={img(p2.slug, "mobile")} alt={`${p2.naziv} na telefonu`} className="service__phone" />
+                    <BrowserFrame
+                      src={img(p.slug, "desktop")}
+                      alt={`${p.naziv}, primer: ${u.naslov}`}
+                      className="service__browser"
+                      sizes="(max-width: 900px) 90vw, 30vw"
+                    />
+                    <PhoneFrame
+                      src={img(p2.slug, "mobile")}
+                      alt={`${p2.naziv} na telefonu`}
+                      className="service__phone"
+                    />
                   </div>
                   <div className="service__body">
                     <h3>{u.naslov}</h3>
@@ -144,7 +193,10 @@ export default function Home() {
                     </ul>
                   </div>
                   <div className="service__foot">
-                    <Link href={`/kontakt?usluga=${u.id}`} className="btn btn--orange btn--sm btn--block">
+                    <Link
+                      href={`/kontakt?usluga=${u.id}`}
+                      className="btn btn--orange btn--sm btn--block"
+                    >
                       Pošalji upit {Icon.arrow}
                     </Link>
                   </div>
@@ -190,8 +242,18 @@ export default function Home() {
         <div className="marquee">
           <div className="marquee__track">
             {[...projekti, ...projekti].map((p, i) => (
-              <Link key={i} href={`/projekti/${p.slug}`} className="mcard" aria-hidden={i >= projekti.length} tabIndex={i >= projekti.length ? -1 : 0}>
-                <BrowserFrame src={img(p.slug, "desktop")} alt={p.naziv} sizes="420px" />
+              <Link
+                key={i}
+                href={`/projekti/${p.slug}`}
+                className="mcard"
+                aria-hidden={i >= projekti.length}
+                tabIndex={i >= projekti.length ? -1 : 0}
+              >
+                <BrowserFrame
+                  src={img(p.slug, "desktop")}
+                  alt={p.naziv}
+                  sizes="420px"
+                />
                 <div className="mcard__info">
                   <b>{p.naziv}</b>
                   <span>{p.tip}</span>
@@ -213,8 +275,9 @@ export default function Home() {
               <p className="eyebrow eyebrow--light">Zašto Web Majstori</p>
               <h2>Sajt nije vizitkarta, već alat koji radi za tebe</h2>
               <p>
-                Ne pravimo sajtove samo da bi lepo izgledali. Pravimo ih da tvoj posao bude lakše pronađen, da kupac
-                odmah razume šta nudiš i da ti se javi.
+                Ne pravimo sajtove samo da bi lepo izgledali. Pravimo ih da tvoj
+                posao bude lakše pronađen, da kupac odmah razume šta nudiš i da
+                ti se javi.
               </p>
               <Link href="/kontakt" className="btn btn--light btn--sm">
                 Javi nam se {Icon.arrow}
@@ -224,7 +287,17 @@ export default function Home() {
               {prednosti.map((p) => (
                 <div key={p.t} className="dcard">
                   <span className="dcard__icon">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden
+                    >
                       <path d={p.i} />
                     </svg>
                   </span>
@@ -240,13 +313,20 @@ export default function Home() {
       {/* ============ FUNKCIJE (pilule) ============ */}
       <section className="pills" aria-label="Funkcije koje možemo da ugradimo">
         {[0, 1].map((row) => (
-          <div key={row} className={`pills__row ${row ? "pills__row--rev" : ""}`}>
+          <div
+            key={row}
+            className={`pills__row ${row ? "pills__row--rev" : ""}`}
+          >
             <div className="pills__track">
               {[...funkcije, ...funkcije].map((f, i) => {
                 const idx = (i + row * 5) % funkcije.length;
                 const label = funkcije[idx];
                 return (
-                  <span key={i} className="pill" aria-hidden={i >= funkcije.length}>
+                  <span
+                    key={i}
+                    className="pill"
+                    aria-hidden={i >= funkcije.length}
+                  >
                     <i style={{ background: tackice[idx % tackice.length] }} />
                     {label}
                   </span>
@@ -263,7 +343,9 @@ export default function Home() {
           <div className="section__head">
             <p className="eyebrow">Kako radimo</p>
             <h2>Od ideje do sajta u 4 koraka</h2>
-            <p className="section__sub">Jednostavno i jasno, bez tehničkih komplikacija za tebe.</p>
+            <p className="section__sub">
+              Jednostavno i jasno, bez tehničkih komplikacija za tebe.
+            </p>
           </div>
           <div className="steps">
             {koraci.map((k) => (
@@ -285,7 +367,11 @@ export default function Home() {
             <h2>Česta pitanja</h2>
             <p className="section__sub">
               Nisi našao odgovor? Piši nam na{" "}
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Instagramu
               </a>{" "}
               ili pošalji <Link href="/kontakt">upit</Link>.
@@ -303,6 +389,7 @@ export default function Home() {
       </section>
 
       <CtaSection />
+      <Analytics />
     </>
   );
 }
