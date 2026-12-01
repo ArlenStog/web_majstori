@@ -1,61 +1,88 @@
-# Web Majstori: sajt
+# Web Majstori — Web Development Studio
 
-Next.js 16 (App Router) + TypeScript. Bez baze i bez servera, pa radi na Vercelu bez ikakvog podešavanja.
+The official website of **Web Majstori**, a web development studio from Serbia that builds websites, webshops and web applications for small businesses.
 
-## Pokretanje na računaru
+🔗 **Live website:** [webmajstori.vercel.app](https://webmajstori.vercel.app)
+📸 **Instagram:** [@web_majstori](https://www.instagram.com/web_majstori/)
+
+![Web Majstori website](./docs/screenshot.png)
+
+---
+
+## About
+
+Web Majstori helps small businesses get a modern online presence: from simple presentation websites to webshops and custom web applications. The site presents our services, our work process and the projects we have delivered, and lets potential clients send an inquiry in a few clicks.
+
+## What we offer
+
+| Service | Includes |
+| ------- | -------- |
+| **Websites** | Custom design, mobile-first layout, basic SEO, contact form, map and social links |
+| **Webshops** | Product catalog, search, cart, cash-on-delivery or card payment, admin panel and owner training |
+| **Web applications** | Online booking and reservations, user accounts and admin access, database and automation, custom solutions |
+
+- ⚡ Response to every inquiry within **24h**
+- 🗓️ Finished presentation website in **7–14 days**
+- 📱 **100% mobile-first** design
+
+## Selected projects
+
+| Project | Type | Tech |
+| ------- | ---- | ---- |
+| [RA Global](https://raglobal.rs) | Website for a funeral company with five business lines | Next.js, React |
+| [Barbershop booking app](https://webmajstori.vercel.app/projekti/berbernica-zakazivanje) | Full-stack booking app with AI-powered scheduling | Next.js, TypeScript, PostgreSQL, AI |
+| [Auto parts webshop](https://webmajstori.vercel.app/projekti/webshop-auto-delova) | Webshop with search by vehicle model and admin panel | Next.js, Prisma, SQLite, Tailwind CSS |
+| [Hair salon](https://webmajstori.vercel.app/projekti/frizerski-salon) | Website with online appointment booking | Next.js, TypeScript, Node.js |
+| [Furniture showroom](https://webmajstori.vercel.app/projekti/salon-namestaja) | Website with an online catalog | Next.js, TypeScript, React |
+| [Home-style restaurant](https://webmajstori.vercel.app/projekti/restoran) | Digital menu and table reservations | Next.js, TypeScript, React |
+| [Veterinary clinic](https://webmajstori.vercel.app/projekti/veterinarska-ordinacija) | Clinic website with a pet shop offering | Next.js, React |
+
+## Features of this website
+
+- Service pages with an inquiry button that pre-fills the selected service
+- Portfolio with a detail page for each project (description, features, tech, desktop and mobile screenshots)
+- Work process overview: consultation → design → build → launch and support
+- FAQ section
+- Contact form
+- Fully responsive, mobile-first design
+- SEO-ready metadata and Open Graph images for every page
+
+## Tech stack
+
+| Area       | Technology   |
+| ---------- | ------------ |
+| Framework  | Next.js      |
+| Language   | TypeScript   |
+| Styling    | Tailwind CSS |
+| Images     | next/image   |
+| Deployment | Vercel       |
+
+## Getting started
 
 ```bash
-npm install      # samo prvi put
-npm run dev      # http://localhost:3000
-npm run build    # provera produkcijskog builda
+# install dependencies
+npm install
+
+# run the development server
+npm run dev
+
+# build for production
+npm run build
+npm start
 ```
 
-## Gde se šta menja
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-| Šta | Fajl |
-| --- | --- |
-| Email, telefon, WhatsApp, Instagram, adresa sajta | `lib/site.ts` (vrh fajla) |
-| Usluge, cene, česta pitanja | `lib/site.ts` |
-| Projekti (tekstovi, tehnologije, linkovi) | `lib/projekti.ts` |
-| Slike projekata | `public/projekti/<slug>-desktop.jpg` (1440×900) i `<slug>-mobile.jpg` (390×844) |
-| Boje i izgled | `app/globals.css` (promenljive na vrhu) |
-| Logo / ikonica | `public/logo-znak.svg`, `app/icon.svg` |
-| Početna strana | `app/page.tsx` |
+## Team
 
-**Novi projekat:** dodaj objekat u `lib/projekti.ts` i dve slike u `public/projekti/`. Stranica projekta, kartica i sitemap se prave automatski.
+- **Vojin Krstić** — Co-Founder & Full-Stack Engineer · [GitHub](https://github.com/VojinKrstic) · [Portfolio](https://vojin-portfolio.vercel.app/)
+- **Aleksandar Mijailović** — Co-Founder & Full-Stack Engineer · [GitHub](https://github.com/ArlenStog) · [Portfolio](https://aleksandar-mijailovic.vercel.app/)
 
-## Postavljanje na Vercel
+## Contact
 
-### Opcija A: preko GitHub-a (preporuka, svaka izmena se automatski objavljuje)
+📧 [majstoriweb@gmail.com](mailto:majstoriweb@gmail.com)
+📸 [@web_majstori](https://www.instagram.com/web_majstori/)
 
-1. Napravi novi repozitorijum na GitHub-u (npr. `web-majstori-sajt`).
-2. U ovom folderu (`sajt`) pokreni:
-   ```bash
-   git init
-   git add .
-   git commit -m "Web Majstori sajt"
-   git branch -M main
-   git remote add origin https://github.com/TVOJ-NALOG/web-majstori-sajt.git
-   git push -u origin main
-   ```
-3. Na [vercel.com/new](https://vercel.com/new) izaberi taj repozitorijum i klikni **Deploy**. Vercel sam prepoznaje Next.js, pa ništa ne moraš da podešavaš.
+---
 
-### Opcija B: direktno iz terminala
-
-```bash
-npx vercel          # prvi put: prijava i pravljenje projekta (preview link)
-npx vercel --prod   # objava na glavnu adresu
-```
-
-### Posle objave
-
-- U Vercelu: **Settings → Environment Variables** dodaj `NEXT_PUBLIC_SITE_URL` = tvoja adresa (npr. `https://webmajstori.rs`), pa uradi redeploy. To koriste sitemap i deljenje na mrežama.
-- **Settings → Domains**: poveži svoj domen (`webmajstori.rs`).
-
-## Kontakt forma
-
-Forma šalje upit direktno na email iz `lib/site.ts` preko besplatnog servisa [FormSubmit](https://formsubmit.co), bez naloga i bez servera.
-
-**Aktivacija (samo jednom):** posle prvog poslatog upita na taj email stiže poruka od FormSubmit-a sa dugmetom **Activate Form**. Klikni ga, i od tada svi upiti stižu u inbox. Ako proveravaš sa lokalnog računara, aktiviraj formu i za objavljeni sajt (FormSubmit pamti adresu sa koje forma šalje).
-
-Ako ne želiš da se email vidi u kodu sajta, posle aktivacije FormSubmit u istom mejlu daje nasumičan kod. Njega upiši umesto emaila u `ENDPOINT` u `components/ContactForm.tsx`.
+© 2026 Web Majstori. All rights reserved.
