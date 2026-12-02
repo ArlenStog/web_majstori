@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { site, usluge } from "@/lib/site";
+import Link from "next/link";
+import { site, sveUsluge as usluge } from "@/lib/site";
 
 // Forma šalje poruku direktno na site.email preko FormSubmit-a (besplatno, bez naloga).
 // PRVI PUT: posle prvog slanja na site.email stiže mejl „Activate Form”: klikni na link
@@ -166,7 +167,10 @@ export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string 
         </div>
       )}
       {(status === "idle" || status === "sending") && (
-        <p className="form__note">Odgovaramo u roku od 24 sata. Ponuda je besplatna i bez obaveze.</p>
+        <p className="form__note">
+          Odgovaramo u roku od 24 sata. Ponuda je besplatna i bez obaveze. Slanjem upita prihvataš{" "}
+          <Link href="/politika-privatnosti">politiku privatnosti</Link>.
+        </p>
       )}
     </form>
   );

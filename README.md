@@ -27,7 +27,8 @@ Web Majstori helps small businesses get a modern online presence: from simple pr
 
 | Project | Type | Tech |
 | ------- | ---- | ---- |
-| [RA Global](https://raglobal.rs) | Website for a funeral company with five business lines | Next.js, React |
+| [RA Global](https://raglobal.rs) (client) | Website for a funeral company with five business lines, local SEO | Next.js, TypeScript, Tailwind CSS |
+| [OŠ „Živomir Savković”](https://oszivomirsavkovic.edu.rs) (client) | Elementary school website with news and notices | WordPress, PHP |
 | [Barbershop booking app](https://webmajstori.vercel.app/projekti/berbernica-zakazivanje) | Full-stack booking app with AI-powered scheduling | Next.js, TypeScript, PostgreSQL, AI |
 | [Auto parts webshop](https://webmajstori.vercel.app/projekti/webshop-auto-delova) | Webshop with search by vehicle model and admin panel | Next.js, Prisma, SQLite, Tailwind CSS |
 | [Hair salon](https://webmajstori.vercel.app/projekti/frizerski-salon) | Website with online appointment booking | Next.js, TypeScript, Node.js |
@@ -41,7 +42,10 @@ Web Majstori helps small businesses get a modern online presence: from simple pr
 - Portfolio with a detail page for each project (description, features, tech, desktop and mobile screenshots)
 - Work process overview: consultation → design → build → launch and support
 - FAQ section
-- Contact form
+- About section with the team, additional services (redesign, SEO, WordPress, AI, desktop apps) and a maintenance plan
+- Testimonials section (shown once real testimonials are added)
+- Contact form that sends inquiries via FormSubmit, with email/phone validation
+- Privacy policy page; no tracking cookies (Vercel Analytics is cookieless)
 - Fully responsive, mobile-first design
 - SEO-ready metadata and Open Graph images for every page
 
@@ -51,7 +55,7 @@ Web Majstori helps small businesses get a modern online presence: from simple pr
 | ---------- | ------------ |
 | Framework  | Next.js      |
 | Language   | TypeScript   |
-| Styling    | Tailwind CSS |
+| Styling    | Custom CSS   |
 | Images     | next/image   |
 | Deployment | Vercel       |
 
@@ -70,6 +74,18 @@ npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Editing content
+
+All content lives in two files:
+
+| What | Where |
+| ---- | ----- |
+| Contact, phones, city, Google Business profile, team, testimonials, services, maintenance, FAQ | `lib/site.ts` |
+| Projects (client/demo, problem, solution, result, links) | `lib/projekti.ts` |
+| Project screenshots | `public/projekti/<slug>-desktop.jpg` and `<slug>-mobile.jpg` |
+
+Still to fill in: real client testimonials (`utisci`), team photos (`public/tim/` + `slika`), verified project results (`rezultat`), the Google Business profile link (`googleProfil`) and, once the domain is bought, `NEXT_PUBLIC_SITE_URL` on Vercel.
 
 ## Team
 

@@ -24,6 +24,7 @@ export default async function KontaktPage({ searchParams }: Props) {
             ponudom.
           </p>
 
+          <p className="contact__city">📍 {site.location}</p>
           <div className="contact__cards">
             {site.telefoni.map((t) => (
               <a key={t.tel} href={`tel:${t.tel}`} className="ccard">
