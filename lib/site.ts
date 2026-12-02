@@ -33,7 +33,7 @@ export const site = {
 export const tim = [
   {
     ime: "Aleksandar Mijailović",
-    uloga: "Suosnivač · Frontend developer",
+    uloga: "Suosnivač · Full-stack developer",
     slika: "",
     iskustvo: [
       "4+ godine iskustva sa React-om i Next.js-om",
