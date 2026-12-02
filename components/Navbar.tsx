@@ -9,6 +9,7 @@ const links = [
   { href: "/#usluge", label: "Usluge" },
   { href: "/projekti", label: "Projekti" },
   { href: "/#proces", label: "Kako radimo" },
+  { href: "/#o-nama", label: "O nama" },
   { href: "/#pitanja", label: "Pitanja" },
   { href: "/kontakt", label: "Kontakt" },
 ];

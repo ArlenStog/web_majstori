@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projekti, getProjekat, img } from "@/lib/projekti";
-import { BrowserFrame, PhoneFrame, Icon, CtaSection } from "@/components/ui";
+import { projekti, getProjekat, img, domen } from "@/lib/projekti";
+import { BrowserFrame, PhoneFrame, Icon, CtaSection, StatusBadge } from "@/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,15 +37,21 @@ export default async function ProjekatPage({ params }: Props) {
             ← Svi projekti
           </Link>
           <div className="pcard__meta">
+            <StatusBadge status={p.status} />
             <span className="tag">{p.tip}</span>
             <span>{p.grana}</span>
           </div>
           <h1>{p.naziv}</h1>
           <p className="lead">{p.opis}</p>
+          {p.status === "demo" && (
+            <p className="demo-note">
+              Demo projekat: pokazuje kako bi izgledao sajt za ovu delatnost. Nazivi i logoi su opšti.
+            </p>
+          )}
           {p.link && (
             <div className="btns">
               <a href={p.link} target="_blank" rel="noopener noreferrer" className="btn btn--orange">
-                Otvori uživo {Icon.ext}
+                Otvori sajt: {domen(p.link)} {Icon.ext}
               </a>
             </div>
           )}
@@ -58,6 +64,24 @@ export default async function ProjekatPage({ params }: Props) {
             <BrowserFrame src={img(p.slug, "desktop")} alt={`${p.naziv}, prikaz na računaru`} priority sizes="(max-width: 900px) 92vw, 70vw" className="showcase__browser" />
             <PhoneFrame src={img(p.slug, "mobile")} alt={`${p.naziv}, prikaz na telefonu`} className="showcase__phone" />
           </div>
+
+          <div className="ps">
+            <div className="ps__box ps__box--problem">
+              <span>Problem</span>
+              <p>{p.problem}</p>
+            </div>
+            <div className="ps__box ps__box--solution">
+              <span>Rešenje</span>
+              <p>{p.resenje}</p>
+            </div>
+            {p.rezultat && (
+              <div className="ps__box ps__box--result">
+                <span>Rezultat</span>
+                <p>{p.rezultat}</p>
+              </div>
+            )}
+          </div>
+          {p.istaknuto && <div className="highlight">{Icon.spark} {p.istaknuto}</div>}
 
           <div className="detail">
             <div>

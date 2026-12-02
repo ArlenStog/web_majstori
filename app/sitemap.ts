@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, priority: 1 },
     { url: `${base}/projekti`, priority: 0.8 },
     { url: `${base}/kontakt`, priority: 0.8 },
+    { url: `${base}/politika-privatnosti`, priority: 0.2 },
     ...projekti.map((p) => ({ url: `${base}/projekti/${p.slug}`, priority: 0.6 })),
   ];
 }

@@ -2,6 +2,16 @@
 
 Next.js 16 (App Router) + TypeScript. Bez baze i bez servera, pa radi na Vercelu bez ikakvog podešavanja.
 
+## Šta još treba popuniti (sve je u `lib/site.ts` i `lib/projekti.ts`)
+
+| Šta | Gde | Napomena |
+| --- | --- | --- |
+| Utisci klijenata | `utisci` u `lib/site.ts` | Sekcija se prikazuje tek kad upišete bar jedan pravi utisak (uz dozvolu klijenta). |
+| Fotografije tima | `public/tim/` + polje `slika` u `tim` | Dok nema slike, prikazuju se inicijali. |
+| Rezultati projekata | polje `rezultat` u `lib/projekti.ts` | Samo proveren podatak, npr. pozicija na Google-u ili broj upita mesečno. |
+| Google Business profil | `googleProfil` u `lib/site.ts` | Link ka profilu na Google mapama; prikazuje se u footeru i u strukturiranim podacima. |
+| Pravi domen | Vercel → Settings → Environment Variables: `NEXT_PUBLIC_SITE_URL` | Do tada sajt automatski koristi adresu sa Vercela. |
+
 ## Pokretanje na računaru
 
 ```bash

@@ -13,12 +13,19 @@ export default function Footer() {
             Izrada sajtova, webshopova i web aplikacija po meri. {site.slogan}, od ideje do objave.
           </p>
           <p className="footer__muted">{site.location}</p>
+          {site.googleProfil && (
+            <a href={site.googleProfil} target="_blank" rel="noopener noreferrer" className="footer__icon">
+              Pogledaj nas na Google mapama
+            </a>
+          )}
         </div>
         <div>
           <h4>Usluge</h4>
           <Link href="/#usluge">Izrada sajtova</Link>
           <Link href="/#usluge">Izrada webshopova</Link>
           <Link href="/#usluge">Web aplikacije</Link>
+          <Link href="/#jos-usluga">Redizajn, SEO, WordPress</Link>
+          <Link href="/#odrzavanje">Održavanje sajta</Link>
           <Link href="/kontakt">Besplatna ponuda</Link>
         </div>
         <div>
@@ -46,7 +53,9 @@ export default function Footer() {
       </div>
       <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} {site.name}. Sva prava zadržana.</span>
-        <span>Napravljeno sa ❤ u Srbiji</span>
+        <span>
+          <Link href="/politika-privatnosti">Politika privatnosti</Link> · Sajt ne koristi kolačiće za praćenje
+        </span>
       </div>
     </footer>
   );

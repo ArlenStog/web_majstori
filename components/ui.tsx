@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className={`logo ${light ? "logo--light" : ""}`} aria-label="Web Majstori, početna">
-      <Image src="/logo-znak.svg" alt="" width={36} height={36} priority />
+      <Image src="/logo-znak.svg" alt="Web Majstori logo" width={36} height={36} priority />
       <span>
         Web <b>Majstori</b>
       </span>
@@ -50,7 +50,20 @@ export function PhoneFrame({ src, alt, className = "" }: { src: string; alt: str
   );
 }
 
+export function StatusBadge({ status }: { status: "klijent" | "demo" }) {
+  return status === "klijent" ? (
+    <span className="status status--client">Klijent</span>
+  ) : (
+    <span className="status status--demo">Demo projekat</span>
+  );
+}
+
 export const Icon = {
+  spark: (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+    </svg>
+  ),
   check: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M5 12.5l4.5 4.5L19 7.5" />

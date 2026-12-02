@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { projekti, getProjekat, img } from "@/lib/projekti";
-import { usluge, faq, site } from "@/lib/site";
+import { usluge, faq, site, dodatneUsluge, odrzavanje, tim, utisci } from "@/lib/site";
 import { BrowserFrame, PhoneFrame, Icon, CtaSection } from "@/components/ui";
+import Marquee from "@/components/Marquee";
 import { Analytics } from "@vercel/analytics/next";
 
 const prednosti = [
@@ -89,7 +90,7 @@ export default function Home() {
       <section className="hero">
         <div className="container hero__grid">
           <div className="hero__copy">
-            <p className="eyebrow">Izrada sajtova · webshopova · aplikacija</p>
+            <p className="eyebrow">Izrada sajtova · Mladenovac i Beograd</p>
             <h1>
               Pravimo sajtove koje klijenti{" "}
               <span className="accent">pronađu</span> i zapamte
@@ -114,24 +115,24 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="hero__visual" aria-hidden>
+          <div className="hero__visual">
             <div className="hero__glow" />
             <BrowserFrame
               src={hero2}
-              alt=""
+              alt="Primer našeg rada: webshop auto delova na računaru"
               className="hero__b2"
               sizes="40vw"
             />
             <BrowserFrame
               src={hero1}
-              alt=""
+              alt="Primer našeg rada: sajt salona nameštaja na računaru"
               className="hero__b1"
               priority
               sizes="45vw"
             />
-            <PhoneFrame src={heroPhone} alt="" className="hero__phone" />
+            <PhoneFrame src={heroPhone} alt="Primer našeg rada: sajt veterinarske ordinacije na telefonu" className="hero__phone" />
             <div className="hero__badge">
-              <Image src="/logo-znak.svg" alt="" width={40} height={40} />
+              <Image src="/logo-znak.svg" alt="Web Majstori logo" width={40} height={40} />
               <div>
                 <b>Majstorski urađeno</b>
                 <span>Sajtovi po meri tvog posla</span>
@@ -207,6 +208,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============ DODATNE USLUGE ============ */}
+      <section className="section section--top0" aria-labelledby="jos-usluga">
+        <div className="container">
+          <h3 id="jos-usluga" className="more__title">Još usluga</h3>
+          <div className="more">
+            {dodatneUsluge.map((u) => (
+              <Link key={u.id} href={`/kontakt?usluga=${u.id}`} className="more__card">
+                <span className="more__icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d={u.ikona} />
+                  </svg>
+                </span>
+                <h4>{u.naslov}</h4>
+                <p>{u.opis}</p>
+              </Link>
+            ))}
+          </div>
+
+          <div id="odrzavanje" className="care">
+            <div className="care__intro">
+              <p className="eyebrow">Posle objave</p>
+              <h3>{odrzavanje.naslov}</h3>
+              <p>{odrzavanje.opis}</p>
+              <Link href="/kontakt?usluga=odrzavanje" className="btn btn--orange btn--sm">
+                Pošalji upit za održavanje {Icon.arrow}
+              </Link>
+            </div>
+            <ul className="checks care__list">
+              {odrzavanje.stavke.map((x) => (
+                <li key={x}>
+                  {Icon.check} {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* ============ BROJKE ============ */}
       <section className="section section--tight">
         <div className="container stats">
@@ -240,18 +279,16 @@ export default function Home() {
           </Link>
         </div>
         <div className="marquee">
-          <div className="marquee__track">
-            {[...projekti, ...projekti].map((p, i) => (
+          <Marquee className="marquee__track">
+            {projekti.map((p) => (
               <Link
-                key={i}
+                key={p.slug}
                 href={`/projekti/${p.slug}`}
                 className="mcard"
-                aria-hidden={i >= projekti.length}
-                tabIndex={i >= projekti.length ? -1 : 0}
               >
                 <BrowserFrame
                   src={img(p.slug, "desktop")}
-                  alt={p.naziv}
+                  alt={`${p.naziv}, ${p.grana.toLowerCase()}`}
                   sizes="420px"
                 />
                 <div className="mcard__info">
@@ -259,6 +296,75 @@ export default function Home() {
                   <span>{p.tip}</span>
                 </div>
               </Link>
+            ))}
+          </Marquee>
+        </div>
+      </section>
+
+      {/* ============ UTISCI (prikazuje se kad se upišu u lib/site.ts) ============ */}
+      {utisci.length > 0 && (
+        <section id="utisci" className="section">
+          <div className="container">
+            <div className="section__head">
+              <p className="eyebrow">Utisci</p>
+              <h2>Šta kažu klijenti</h2>
+            </div>
+            <div className="quotes">
+              {utisci.map((u) => (
+                <figure key={u.ime} className="quote">
+                  <blockquote>„{u.tekst}”</blockquote>
+                  <figcaption>
+                    <b>{u.ime}</b>
+                    <span>{u.firma}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ============ O NAMA ============ */}
+      <section id="o-nama" className="section">
+        <div className="container">
+          <div className="section__head">
+            <p className="eyebrow">O nama</p>
+            <h2>Iza Web Majstora su dva developera</h2>
+            <p className="section__sub">
+              Aleksandar i Vojin, programeri sa po četiri godine iskustva u izradi web aplikacija za firme iz zdravstva,
+              ugostiteljstva i pomorske industrije. Sa nama razgovaraš direktno, bez posrednika, od prve ideje do objave.
+            </p>
+          </div>
+          <div className="team">
+            {tim.map((t) => (
+              <article key={t.ime} className="member">
+                <div className="member__photo">
+                  {t.slika ? (
+                    <Image src={t.slika} alt={t.ime} width={160} height={160} />
+                  ) : (
+                    <span aria-hidden>
+                      {t.ime
+                        .split(" ")
+                        .map((x) => x[0])
+                        .join("")}
+                    </span>
+                  )}
+                </div>
+                <div className="member__body">
+                  <h3>{t.ime}</h3>
+                  <p className="member__role">{t.uloga}</p>
+                  <ul className="checks">
+                    {t.iskustvo.map((x) => (
+                      <li key={x}>
+                        {Icon.check} {x}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={t.portfolio} target="_blank" rel="noopener noreferrer" className="member__link">
+                    Lični portfolio {Icon.ext}
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -270,7 +376,7 @@ export default function Home() {
           <div className="dark">
             <div className="dark__intro">
               <div className="dark__logo">
-                <Image src="/logo-znak.svg" alt="" width={120} height={120} />
+                <Image src="/logo-znak.svg" alt="Web Majstori logo" width={120} height={120} />
               </div>
               <p className="eyebrow eyebrow--light">Zašto Web Majstori</p>
               <h2>Sajt nije vizitkarta, već alat koji radi za tebe</h2>
@@ -317,22 +423,17 @@ export default function Home() {
             key={row}
             className={`pills__row ${row ? "pills__row--rev" : ""}`}
           >
-            <div className="pills__track">
-              {[...funkcije, ...funkcije].map((f, i) => {
+            <Marquee className="pills__track">
+              {funkcije.map((_, i) => {
                 const idx = (i + row * 5) % funkcije.length;
-                const label = funkcije[idx];
                 return (
-                  <span
-                    key={i}
-                    className="pill"
-                    aria-hidden={i >= funkcije.length}
-                  >
+                  <span key={i} className="pill">
                     <i style={{ background: tackice[idx % tackice.length] }} />
-                    {label}
+                    {funkcije[idx]}
                   </span>
                 );
               })}
-            </div>
+            </Marquee>
           </div>
         ))}
       </section>

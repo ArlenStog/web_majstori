@@ -643,6 +643,7 @@ p {
   gap: 28px;
   width: max-content;
   animation: scroll 55s linear infinite;
+  animation-play-state: paused;
 }
 .marquee:hover .marquee__track {
   animation-play-state: paused;
@@ -764,6 +765,7 @@ p {
   gap: 12px;
   width: max-content;
   animation: scroll 70s linear infinite;
+  animation-play-state: paused;
 }
 .pills__row--rev .pills__track {
   animation-direction: reverse;
@@ -1545,5 +1547,348 @@ p {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- Beskonačne trake: kopija se dodaje tek u pregledaču ---------- */
+.marquee__copy {
+  display: contents;
+}
+.marquee__track[data-ready],
+.pills__track[data-ready] {
+  animation-play-state: running;
+}
+.marquee:hover .marquee__track[data-ready] {
+  animation-play-state: paused;
+}
+
+/* ---------- Oznake klijent / demo ---------- */
+.status {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+.status--client {
+  background: #e6f6ec;
+  color: #146c2e;
+  border: 1px solid #b7e3c5;
+}
+.status--demo {
+  background: #f1efe9;
+  color: #5b6478;
+  border: 1px solid var(--line);
+}
+.demo-note {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+}
+.pcard__media {
+  position: relative;
+}
+.pcard__phone {
+  position: absolute;
+  right: 22px;
+  bottom: -40px;
+  width: 92px;
+  border-radius: 18px;
+  padding: 4px;
+}
+.pcard__phone .phone__screen {
+  border-radius: 14px;
+}
+.pcard__highlight {
+  background: #fff4e8;
+  border-left: 4px solid var(--orange);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--ink) !important;
+  font-size: 15px;
+}
+.pcard__live {
+  font-size: 14px;
+  font-weight: 700;
+  color: #146c2e;
+}
+
+/* ---------- Problem / rešenje / rezultat ---------- */
+.ps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 50px;
+}
+.ps__box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  border-top: 5px solid var(--line);
+}
+.ps__box span {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ps__box p {
+  font-size: 17px;
+}
+.ps__box--problem {
+  border-top-color: #e5484d;
+}
+.ps__box--problem span {
+  color: #c62828;
+}
+.ps__box--solution {
+  border-top-color: #22a559;
+}
+.ps__box--solution span {
+  color: #146c2e;
+}
+.ps__box--result {
+  border-top-color: var(--orange);
+}
+.ps__box--result span {
+  color: var(--orange-2);
+}
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+.highlight svg {
+  color: var(--orange);
+  flex: none;
+}
+
+/* ---------- Još usluga ---------- */
+.more__title {
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.more__card {
+  display: block;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.more__card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+.more__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+.more__card h4 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.more__card p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Održavanje ---------- */
+.care {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+  background: linear-gradient(135deg, #fff, #fff4e8);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 40px;
+}
+.care h3 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 12px;
+}
+.care__intro > p:not(.eyebrow) {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.care__list {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Utisci ---------- */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.quote {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.quote blockquote {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.quote figcaption b {
+  display: block;
+}
+.quote figcaption span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- O nama ---------- */
+.team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.member {
+  display: flex;
+  gap: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.member__photo {
+  flex: none;
+  width: 110px;
+  height: 110px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy-3), var(--navy));
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+  font-size: 38px;
+  font-weight: 800;
+}
+.member__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.member h3 {
+  font-size: 22px;
+}
+.member__role {
+  color: var(--orange-2);
+  font-weight: 700;
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+.member .checks li {
+  font-size: 15px;
+}
+.member__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+/* ---------- Pravne stranice ---------- */
+.legal {
+  max-width: 780px;
+}
+.legal h1 {
+  font-size: clamp(36px, 4.4vw, 54px);
+}
+.legal h2 {
+  font-size: 24px;
+  margin: 36px 0 10px;
+}
+.legal p,
+.legal li {
+  color: #2d3850;
+}
+.legal ul {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+.legal a {
+  color: var(--orange-2);
+  font-weight: 600;
+}
+.legal__date {
+  color: var(--muted);
+  margin-top: 10px;
+}
+.footer__bottom a {
+  color: inherit;
+}
+.form__note a {
+  color: var(--orange-2);
+  font-weight: 600;
+}
+.contact__city {
+  margin-top: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .more {
+    grid-template-columns: 1fr 1fr;
+  }
+  .care,
+  .team {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .more,
+  .care__list {
+    grid-template-columns: 1fr;
+  }
+  .care {
+    padding: 26px;
+  }
+  .member {
+    flex-direction: column;
+    padding: 22px;
+  }
+  .member__photo {
+    width: 84px;
+    height: 84px;
+    font-size: 30px;
+  }
+  .pcard__phone {
+    width: 70px;
+    bottom: -30px;
   }
 }
