@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import Navbar from "@/components/Navbar";
+import { Hanken_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import Zaglavlje from "@/components/Zaglavlje";
 import Footer from "@/components/Footer";
 import { site, tim } from "@/lib/site";
 import "./globals.css";
 
-const font = Plus_Jakarta_Sans({
+const font = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font",
 });
@@ -15,23 +16,22 @@ const font = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Web Majstori | Izrada sajtova i webshopova, Mladenovac i Beograd",
+    default: "Web Majstori | Izrada sajtova i webshopova po meri",
     template: "%s | Web Majstori",
   },
   description:
-    "Web Majstori iz Mladenovca i Beograda: izrada modernih sajtova, webshopova i web aplikacija po meri, redizajn, SEO i održavanje. Brzo, prilagođeno telefonu. Besplatna ponuda.",
+    "Izrada sajtova, webshopova i web aplikacija po meri, po celoj Srbiji. Redizajn, SEO i održavanje. Cena i rok za 24 sata.",
   keywords: [
     "izrada sajtova",
-    "izrada sajtova Mladenovac",
+    "izrada sajtova Srbija",
     "izrada sajtova Beograd",
+    "izrada sajtova Mladenovac",
     "izrada webshopa",
     "web aplikacije",
     "redizajn sajta",
     "SEO optimizacija",
     "održavanje sajta",
-    "web dizajn",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "sr_RS",
@@ -44,9 +44,15 @@ export const viewport: Viewport = {
   themeColor: "#0A1630",
 };
 
+// Ko je već video otvaranje početne strane, ne vidi ga ponovo (vidi components/Otvaranje.tsx).
+const VIDJENO_SKRIPTA = `try{if(localStorage.getItem("otvaranje"))document.documentElement.setAttribute("data-vidjeno","")}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sr" className={font.variable}>
+    <html lang="sr-Latn" className={font.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: VIDJENO_SKRIPTA }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -59,17 +65,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               logo: `${site.url}/logo-znak.svg`,
               image: `${site.url}/og.png`,
               email: site.email,
-              telephone: site.telefoni[0]?.tel,
-              areaServed: site.gradovi.map((g) => ({ "@type": "City", name: g })),
-              address: { "@type": "PostalAddress", addressLocality: site.gradovi[0], addressCountry: "RS" },
+              telephone: site.telefoni[0].tel,
+              areaServed: { "@type": "Country", name: "Srbija" },
+              address: { "@type": "PostalAddress", addressLocality: "Mladenovac", addressCountry: "RS" },
               sameAs: [site.instagram, site.googleProfil].filter(Boolean),
               founder: tim.map((t) => ({ "@type": "Person", name: t.ime, url: t.portfolio })),
             }),
           }}
         />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <div className="okvir">
+          <div className="list">
+            <div className="lenjir-levo" aria-hidden />
+            <div className="lenjir-gore" aria-hidden />
+            <Zaglavlje />
+            <main>{children}</main>
+          </div>
+          <Footer />
+        </div>
+        <Analytics />
       </body>
     </html>
   );

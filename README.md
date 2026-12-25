@@ -1,6 +1,6 @@
 # Web Majstori — Web Development Studio
 
-The official website of **Web Majstori**, a web development studio from Serbia that builds websites, webshops and web applications for small businesses.
+The official website of **Web Majstori**, a web development studio from Serbia that builds websites, webshops and web applications.
 
 🔗 **Live website:** [webmajstori.vercel.app](https://webmajstori.vercel.app)
 📸 **Instagram:** [@web_majstori](https://www.instagram.com/web_majstori/)
@@ -25,29 +25,23 @@ Web Majstori helps small businesses get a modern online presence: from simple pr
 
 ## Selected projects
 
-| Project | Type | Tech |
-| ------- | ---- | ---- |
-| [RA Global](https://raglobal.rs) (client) | Website for a funeral company with five business lines, local SEO | Next.js, TypeScript, Tailwind CSS |
-| [OŠ „Živomir Savković”](https://oszivomirsavkovic.edu.rs) (client) | Elementary school website with news and notices | WordPress, PHP |
-| [Barbershop booking app](https://webmajstori.vercel.app/projekti/berbernica-zakazivanje) | Full-stack booking app with AI-powered scheduling | Next.js, TypeScript, PostgreSQL, AI |
-| [Auto parts webshop](https://webmajstori.vercel.app/projekti/webshop-auto-delova) | Webshop with search by vehicle model and admin panel | Next.js, Prisma, SQLite, Tailwind CSS |
-| [Hair salon](https://webmajstori.vercel.app/projekti/frizerski-salon) | Website with online appointment booking | Next.js, TypeScript, Node.js |
-| [Furniture showroom](https://webmajstori.vercel.app/projekti/salon-namestaja) | Website with an online catalog | Next.js, TypeScript, React |
-| [Home-style restaurant](https://webmajstori.vercel.app/projekti/restoran) | Digital menu and table reservations | Next.js, TypeScript, React |
-| [Veterinary clinic](https://webmajstori.vercel.app/projekti/veterinarska-ordinacija) | Clinic website with a pet shop offering | Next.js, React |
+| Project | Type |
+| ------- | ---- |
+| [Igraonica Nedođija](https://nedodjija.rs) (live) | Website for a children's playroom and party venue, with a booking message builder |
+| [RA Global](https://raglobal.rs) (live) | Website for a funeral company with five business lines |
+| [OŠ „Živomir Savković”](https://oszivomirsavkovic.edu.rs) (live) | Elementary school website with news and notices |
+| Barbershop booking app (demo) | Booking app that finds free slots from a plain sentence |
+| Auto parts webshop (demo) | Webshop with search by vehicle model and admin panel |
 
 ## Features of this website
 
-- Service pages with an inquiry button that pre-fills the selected service
-- Portfolio with a detail page for each project (description, features, tech, desktop and mobile screenshots)
-- Work process overview: consultation → design → build → launch and support
-- FAQ section
-- About section with the team, additional services (redesign, SEO, WordPress, AI, desktop apps) and a maintenance plan
-- Testimonials section (shown once real testimonials are added)
+- Pages: home, projects, services, about, contact, privacy policy and 404
+- A detail page for every project in `lib/projekti.ts`, generated from that list
+- Opening animation on the home page, played only on the first visit (`components/Otvaranje.tsx`)
+- Full-screen menu on phones
 - Contact form that sends inquiries via FormSubmit, with email/phone validation
-- Privacy policy page; no tracking cookies (Vercel Analytics is cookieless)
-- Fully responsive, mobile-first design
-- SEO-ready metadata and Open Graph images for every page
+- No tracking cookies (Vercel Analytics is cookieless)
+- Metadata, sitemap and Open Graph images
 
 ## Tech stack
 
@@ -81,11 +75,12 @@ All content lives in two files:
 
 | What | Where |
 | ---- | ----- |
-| Contact, phones, city, Google Business profile, team, testimonials, services, maintenance, FAQ | `lib/site.ts` |
-| Projects (client/demo, problem, solution, result, links) | `lib/projekti.ts` |
-| Project screenshots | `public/projekti/<slug>-desktop.jpg` and `<slug>-mobile.jpg` |
+| Contact, phones, menu, services, 14-day schedule, FAQ | `lib/site.ts` |
+| Projects (live/demo, description, link, details) | `lib/projekti.ts` |
+| About page text | `app/o-nama/page.tsx` |
+| Project screenshots | `public/projekti/<slug>-desktop.jpg` (1440 × 900) |
 
-Still to fill in: real client testimonials (`utisci`), team photos (`public/tim/` + `slika`), verified project results (`rezultat`), the Google Business profile link (`googleProfil`) and, once the domain is bought, `NEXT_PUBLIC_SITE_URL` on Vercel.
+Still to fill in: the Google Business profile link (`googleProfil`) and, once the domain is bought, `NEXT_PUBLIC_SITE_URL` on Vercel.
 
 ## Team
 

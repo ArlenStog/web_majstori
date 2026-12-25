@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { site, sveUsluge as usluge } from "@/lib/site";
+import { site, uslugeZaUpit } from "@/lib/site";
 
 // Forma šalje poruku direktno na site.email preko FormSubmit-a (besplatno, bez naloga).
 // PRVI PUT: posle prvog slanja na site.email stiže mejl „Activate Form”: klikni na link
@@ -20,13 +20,13 @@ const INTL_RE = /^(?:\+|00)[1-9]\d{7,14}$/;
 
 function proveriKontakt(raw: string): string | null {
   const v = raw.trim();
-  if (!v) return "Upiši email ili broj telefona.";
+  if (!v) return "Upišite email ili broj telefona.";
   if (v.includes("@")) {
     return EMAIL_RE.test(v) ? null : "Email nije ispravan. Primer: ime@gmail.com";
   }
   // telefon: dozvoljeni su razmaci, crtice, tačke, kose crte i zagrade
   if (!/^[+\d\s\-./()]+$/.test(v)) {
-    return "Upiši ispravan email (npr. ime@gmail.com) ili broj telefona (npr. 065 123 4567).";
+    return "Upišite ispravan email (npr. ime@gmail.com) ili broj telefona (npr. 065 123 4567).";
   }
   const digits = v.replace(/[\s\-./()]/g, "");
   if (/^(\d)\1+$/.test(digits.replace(/^\+|^00|^0/, ""))) return "Broj telefona nije ispravan.";
@@ -35,11 +35,10 @@ function proveriKontakt(raw: string): string | null {
     : "Broj telefona nije ispravan. Primer: 065 123 4567 ili +381 65 123 4567";
 }
 
-export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string }) {
+export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [kontaktErr, setKontaktErr] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
-  const validUsluga = usluge.some((u) => u.id === defaultUsluga) ? defaultUsluga : "";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -55,8 +54,7 @@ export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string 
       return;
     }
 
-    const uslugaId = String(f.get("usluga") || "");
-    const uslugaNaziv = usluge.find((u) => u.id === uslugaId)?.naslov || "Nisam siguran/na";
+    const usluga = String(f.get("usluga"));
 
     setStatus("sending");
     try {
@@ -66,9 +64,9 @@ export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string 
         body: JSON.stringify({
           Ime: f.get("ime"),
           Kontakt: f.get("kontakt"),
-          Usluga: uslugaNaziv,
+          Usluga: usluga,
           Poruka: f.get("poruka"),
-          _subject: `Novi upit sa sajta: ${uslugaNaziv}`,
+          _subject: `Novi upit sa sajta: ${usluga}`,
           _template: "table",
           _captcha: "false",
         }),
@@ -89,37 +87,33 @@ export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string 
 
   if (status === "ok") {
     return (
-      <div className="form form--done">
-        <span className="form__check" aria-hidden>
-          ✓
-        </span>
-        <h2>Hvala, upit je poslat!</h2>
-        <p>Javićemo ti se u roku od 24 sata. Ako je hitno, slobodno nas pozovi:</p>
-        <Phones />
-        <button type="button" className="btn btn--outline btn--sm" onClick={() => setStatus("idle")}>
-          Pošalji još jedan upit
+      <div className="forma" role="status">
+        <div className="forma__poruka">
+          <h2>Hvala, upit je poslat</h2>
+          <p>Javićemo vam se u najkraćem roku. Ako je hitno, pozovite nas:</p>
+          <Telefoni />
+        </div>
+        <button type="button" className="dugme dugme--okvir" onClick={() => setStatus("idle")}>
+          Pošaljite još jedan upit
         </button>
       </div>
     );
   }
 
   return (
-    <form className="form" onSubmit={onSubmit}>
-      <h2>Pošalji upit</h2>
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="form__honey" aria-hidden />
+    <form className="forma" onSubmit={onSubmit}>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="forma__zamka" aria-hidden />
       <label>
-        Ime i prezime / naziv firme
-        <input name="ime" required autoComplete="name" placeholder="npr. Marko, Salon Lepota" />
+        Ime ili naziv firme
+        <input name="ime" required autoComplete="name" />
       </label>
       <label>
         Email ili telefon
         <input
           name="kontakt"
           required
-          placeholder="npr. ime@gmail.com ili 065 123 4567"
           aria-invalid={!!kontaktErr}
           aria-describedby={kontaktErr ? "kontakt-err" : undefined}
-          className={kontaktErr ? "is-invalid" : touched && !kontaktErr ? "is-valid" : ""}
           onBlur={(e) => {
             if (!e.currentTarget.value.trim()) return;
             setTouched(true);
@@ -130,60 +124,54 @@ export default function ContactForm({ defaultUsluga }: { defaultUsluga?: string 
           }}
         />
         {kontaktErr && (
-          <span id="kontakt-err" className="form__err" role="alert">
+          <span id="kontakt-err" className="forma__greska" role="alert">
             {kontaktErr}
           </span>
         )}
       </label>
       <label>
-        Šta ti treba?
-        <select name="usluga" defaultValue={validUsluga}>
-          <option value="">Nisam siguran/na, posavetujte me</option>
-          {usluge.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.naslov}
-            </option>
+        Šta vam treba?
+        <select name="usluga">
+          {uslugeZaUpit.map((u) => (
+            <option key={u}>{u}</option>
           ))}
         </select>
       </label>
       <label>
-        Poruka
-        <textarea name="poruka" rows={5} required placeholder="Čime se baviš i šta bi želeo/la da sajt radi?" />
+        Čime se bavite i šta sajt treba da radi?
+        <textarea name="poruka" rows={5} required />
       </label>
-      <button type="submit" className="btn btn--orange btn--block" disabled={status === "sending"}>
-        {status === "sending" ? "Šaljem…" : "Pošalji upit"}
+      <button type="submit" className="dugme" disabled={status === "sending"}>
+        {status === "sending" ? "Šaljemo…" : "Pošaljite upit"}
       </button>
 
       {status === "activate" && (
-        <p className="form__note form__note--warn">
-          Forma još nije aktivirana. Na {site.email} je stigao mejl od FormSubmit-a: klikni „Activate Form” i pošalji
+        <p className="forma__poruka" role="alert">
+          Forma još nije aktivirana. Na {site.email} je stigao mejl od FormSubmit-a: kliknite „Activate Form” i pošaljite
           upit ponovo.
         </p>
       )}
       {status === "error" && (
-        <div className="form__note form__note--err">
-          Upit nije poslat, proveri internet vezu i pokušaj ponovo. Ili nas odmah pozovi:
-          <Phones />
+        <div className="forma__poruka" role="alert">
+          Upit nije poslat. Proverite internet vezu i pokušajte ponovo, ili nas pozovite:
+          <Telefoni />
         </div>
       )}
-      {(status === "idle" || status === "sending") && (
-        <p className="form__note">
-          Odgovaramo u roku od 24 sata. Ponuda je besplatna i bez obaveze. Slanjem upita prihvataš{" "}
-          <Link href="/politika-privatnosti">politiku privatnosti</Link>.
-        </p>
-      )}
+      <p className="forma__napomena">
+        Podatke koristimo samo da vam odgovorimo. Više u <Link href="/politika-privatnosti">politici privatnosti</Link>.
+      </p>
     </form>
   );
 }
 
-function Phones() {
+function Telefoni() {
   return (
-    <span className="form__phones">
+    <div className="forma__telefoni">
       {site.telefoni.map((t) => (
-        <a key={t.tel} href={`tel:${t.tel}`}>
+        <a key={t.tel} href={`tel:${t.tel}`} className="veza">
           {t.ime}: {t.broj}
         </a>
       ))}
-    </span>
+    </div>
   );
 }
