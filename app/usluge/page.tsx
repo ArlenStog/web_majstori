@@ -5,7 +5,7 @@ import { getProjekat } from "@/lib/projekti";
 import { dodatneUsluge, usluge } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Usluge",
+  title: "Izrada sajtova, webshopova i aplikacija",
   description:
     "Izrada sajtova, webshopova i web aplikacija po meri, uz održavanje, redizajn, SEO, WordPress, AI funkcije i desktop aplikacije.",
   alternates: { canonical: "/usluge" },
