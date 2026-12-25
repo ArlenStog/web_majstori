@@ -1,61 +1,58 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
-import { projekti } from "@/lib/projekti";
-import { Logo, Icon } from "./ui";
+import { site, stranice, usluge } from "@/lib/site";
+import { Ikonica, Znak } from "./ui";
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__grid">
-        <div>
-          <Logo light />
-          <p className="footer__about">
-            Izrada sajtova, webshopova i web aplikacija po meri. {site.slogan}, od ideje do objave.
-          </p>
-          <p className="footer__muted">{site.location}</p>
-          {site.googleProfil && (
-            <a href={site.googleProfil} target="_blank" rel="noopener noreferrer" className="footer__icon">
-              Pogledaj nas na Google mapama
-            </a>
-          )}
+      <div className="footer__kolone">
+        <div className="footer__o-nama">
+          <Znak footer />
+          <p>{site.opis}</p>
         </div>
         <div>
-          <h4>Usluge</h4>
-          <Link href="/#usluge">Izrada sajtova</Link>
-          <Link href="/#usluge">Izrada webshopova</Link>
-          <Link href="/#usluge">Web aplikacije</Link>
-          <Link href="/#jos-usluga">Redizajn, SEO, WordPress</Link>
-          <Link href="/#odrzavanje">Održavanje sajta</Link>
-          <Link href="/kontakt">Besplatna ponuda</Link>
-        </div>
-        <div>
-          <h4>Projekti</h4>
-          {projekti.slice(0, 5).map((p) => (
-            <Link key={p.slug} href={`/projekti/${p.slug}`}>
-              {p.naziv}
+          <h2>Stranice</h2>
+          <Link href="/">Početna</Link>
+          {stranice.map((s) => (
+            <Link key={s.href} href={s.href}>
+              {s.naziv}
             </Link>
           ))}
         </div>
         <div>
-          <h4>Kontakt</h4>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="footer__icon">
-            {Icon.instagram} {site.instagramHandle}
-          </a>
-          <a href={`mailto:${site.email}`} className="footer__icon">
-            {Icon.mail} {site.email}
-          </a>
+          <h2>Usluge</h2>
+          {usluge.map((u) => (
+            <Link key={u.id} href={`/usluge#${u.id}`}>
+              {u.naziv}
+            </Link>
+          ))}
+          <Link href="/usluge#dodatne">Dodatne usluge</Link>
+        </div>
+        <div className="footer__kontakt">
+          <h2>Kontakt</h2>
           {site.telefoni.map((t) => (
-            <a key={t.tel} href={`tel:${t.tel}`} className="footer__icon">
-              {Icon.phone} {t.broj} ({t.ime})
+            <a key={t.tel} href={`tel:${t.tel}`}>
+              <Ikonica vrsta="telefon" />
+              {t.broj}, {t.ime}
             </a>
           ))}
+          <a href={`mailto:${site.email}`}>
+            <Ikonica vrsta="mejl" />
+            {site.email}
+          </a>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${site.instagramHandle}`}>
+            <Ikonica vrsta="instagram" />
+            {site.instagramHandle}
+          </a>
         </div>
       </div>
-      <div className="container footer__bottom">
-        <span>© {new Date().getFullYear()} {site.name}. Sva prava zadržana.</span>
+      <div className="footer__dno">
         <span>
-          <Link href="/politika-privatnosti">Politika privatnosti</Link> · Sajt ne koristi kolačiće za praćenje
+          © {new Date().getFullYear()} {site.name}. Sva prava zadržana.
         </span>
+        <Link href="/politika-privatnosti" className="veza">
+          Politika privatnosti
+        </Link>
       </div>
     </footer>
   );

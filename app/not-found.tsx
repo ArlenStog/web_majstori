@@ -1,15 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { NaslovStrane } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Strana ne postoji" };
 
 export default function NotFound() {
   return (
-    <section className="page-hero">
-      <div className="container" style={{ textAlign: "center" }}>
-        <p className="eyebrow">Greška 404</p>
-        <h1>Ova stranica ne postoji</h1>
-        <p className="lead" style={{ marginInline: "auto" }}>Možda je pomerena ili je adresa pogrešno ukucana.</p>
-        <div className="btns btns--center">
-          <Link href="/" className="btn btn--orange">Nazad na početnu</Link>
-        </div>
+    <section className="vrh vrh--greska">
+      <NaslovStrane naslov="Ove strane nema" kota="greška 404" />
+      <p className="uvod uvod--sredina greska__tekst">Možda je pomerena ili je adresa pogrešno ukucana.</p>
+      <div className="dugmad greska__dugmad">
+        <Link href="/" className="dugme">
+          Idite na početnu
+        </Link>
+        <Link href="/projekti" className="veza">
+          Pogledajte projekte
+        </Link>
       </div>
     </section>
   );

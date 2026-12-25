@@ -1,58 +1,48 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { Icon } from "@/components/ui";
+import { Fragment } from "react";
 import ContactForm from "@/components/ContactForm";
+import { Ikonica, KljucLinija, NaslovStrane } from "@/components/ui";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: "Pošalji upit Web Majstorima i dobij besplatnu ponudu za sajt, webshop ili web aplikaciju.",
+  description: "Pošaljite upit ili pozovite Web Majstore. Cenu i rok za sajt, webshop ili web aplikaciju dobijate za 24 sata.",
+  alternates: { canonical: "/kontakt" },
 };
 
-type Props = { searchParams: Promise<{ usluga?: string }> };
-
-export default async function KontaktPage({ searchParams }: Props) {
-  const { usluga } = await searchParams;
-
+export default function Kontakt() {
   return (
-    <section className="page-hero page-hero--contact">
-      <div className="container contact">
-        <div className="contact__info">
-          <p className="eyebrow">Kontakt</p>
-          <h1>Hajde da napravimo nešto dobro</h1>
-          <p className="lead">
-            Opiši nam ukratko svoj posao i šta ti treba. Javljamo se u roku od 24 sata sa idejom, rokom i besplatnom
-            ponudom.
-          </p>
-
-          <p className="contact__city">📍 {site.location}</p>
-          <div className="contact__cards">
-            {site.telefoni.map((t) => (
-              <a key={t.tel} href={`tel:${t.tel}`} className="ccard">
-                <span className="ccard__icon">{Icon.phone}</span>
-                <span>
-                  <b>{t.ime}</b>
-                  <small>{t.broj}: pozovi ili piši na Viber/WhatsApp</small>
-                </span>
+    <section className="vrh">
+      <NaslovStrane naslov="Kontakt" kota="brzo odgovaramo" />
+      <div className="dve-kolone kontakt">
+        <div className="kontakt__podaci">
+          {site.telefoni.map((t) => (
+            <Fragment key={t.tel}>
+              <p className="kontakt__ime">{t.ime}</p>
+              <a href={`tel:${t.tel}`} className="kontakt__broj">
+                <Ikonica vrsta="telefon" />
+                {t.broj}
               </a>
-            ))}
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="ccard">
-              <span className="ccard__icon">{Icon.instagram}</span>
-              <span>
-                <b>Instagram</b>
-                <small>{site.instagramHandle}: najbrži odgovor u DM-u</small>
-              </span>
-            </a>
-            <a href={`mailto:${site.email}`} className="ccard">
-              <span className="ccard__icon">{Icon.mail}</span>
-              <span>
-                <b>Email</b>
-                <small>{site.email}</small>
-              </span>
-            </a>
-          </div>
+            </Fragment>
+          ))}
+          <p className="kontakt__napomena">Pozovite ili pišite na Viber i WhatsApp.</p>
+          <a href={`mailto:${site.email}`} className="veza">
+            <Ikonica vrsta="mejl" />
+            {site.email}
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="veza"
+            aria-label={`Instagram ${site.instagramHandle}`}
+          >
+            <Ikonica vrsta="instagram" />
+            {site.instagramHandle}
+          </a>
+          <KljucLinija />
         </div>
-
-        <ContactForm defaultUsluga={usluga} />
+        <ContactForm />
       </div>
     </section>
   );
