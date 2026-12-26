@@ -66,6 +66,7 @@ a:hover {
 /* ---------- okvir i lenjiri ---------- */
 .okvir {
   container-type: inline-size;
+  overflow-x: clip; /* animacije ključa izlaze iz ekrana, a strana ne sme da se pomera u stranu */
 }
 .list {
   position: relative;
